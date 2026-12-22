@@ -28,6 +28,8 @@ My research focuses on **trustworthy Generative AI**, particularly Multimodal La
 
 I'll be direct: the Dark Side of AI 😈 has always captivated me. I enjoy probing models from an adversarial perspective (Dopamine Rush 🌊🧨), because exposing alignment gaps is the fastest path to building safer, more robust systems.
 
+{% include pubs-rail.html %}
+
 Experience
 ------
 <div class="edu edu--exp">

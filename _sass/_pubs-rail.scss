@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Homepage right-side panel: first / co-first author papers
+   (markup: _includes/pubs-rail.html, data: _data/first_author_pubs.yml)
+   ========================================================================== */
+
+/* ---------- shared look ---------- */
+.pubs-rail {
+  font-family: $sans-serif;
+}
+.page__content .pubs-rail__title {
+  margin: 0.1em 0 0.7em;
+  padding: 0;
+  border: 0;
+  font-size: 1.05rem;
+}
+
+.pubs-rail__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page__content .pubs-rail__item a,
+.page__content .pubs-rail__item a:visited,
+html .page__content .pubs-rail__item a:hover,
+html .page__content .pubs-rail__item a:focus-visible {
+  color: inherit; /* keep the normal text color on hover (no link-blue) */
+  text-decoration: none;
+}
+.pubs-rail__item {
+  margin: 0;
+  a {
+    display: grid;
+    gap: 2px;
+    padding: 0.45em 0.6em;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  a:hover,
+  a:focus-visible {
+    background: rgba(108, 76, 207, 0.07);
+    transform: translateX(2px);
+  }
+}
+
+.pubs-rail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+/* venue chip, colored per conference */
+.pubs-rail__venue {
+  --c: #8a8f98;
+  padding: 0.05em 0.55em;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 13%, transparent);
+  color: var(--c);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.pubs-rail__venue--iclr { --c: #9b5de5; }
+.pubs-rail__venue--icml { --c: #0ea5e9; }
+.pubs-rail__venue--emnlp { --c: #10b981; }
+.pubs-rail__venue--acl { --c: #e11d48; }
+
+.pubs-rail__new {
+  padding: 0 0.45em;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d6336c, #6c4ccf);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 0 10px rgba(214, 51, 108, 0.45);
+}
+
+/* company logo for internship papers */
+.pubs-rail__logo {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+}
+i.pubs-rail__logo {
+  width: auto;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.pubs-rail__award {
+  color: #c2410c;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* name + highlight: hidden until hover / focus */
+.pubs-rail__reveal {
+  display: grid;
+  gap: 1px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
+}
+.pubs-rail__item a:hover .pubs-rail__reveal,
+.pubs-rail__item a:focus-visible .pubs-rail__reveal {
+  max-height: 5em;
+  margin-top: 3px;
+  opacity: 1;
+}
+.pubs-rail__name {
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.pubs-rail__tag {
+  color: #c2410c;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.pubs-rail__more {
+  display: inline-block;
+  margin-top: 0.7em;
+  padding-left: 0.6em;
+  font-size: 0.74rem;
+}
+
+/* ---------- wide screens: panel to the right of the content ---------- */
+@media (min-width: 1500px) {
+  .page__inner-wrap:has(.pubs-rail) {
+    position: relative;
+  }
+  .pubs-rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 3.2em);
+    width: 270px;
+  }
+  .pubs-rail__inner {
+    position: relative;
+    padding-left: 1.4em;
+
+    /* divider mirroring the left sidebar's line */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -1.25em;
+      bottom: -1.25em;
+      width: 3px;
+      border-radius: 3px;
+      background: linear-gradient(to bottom, transparent, #d6336c 5%, #6c4ccf 95%, transparent);
+      opacity: 0.7;
+    }
+  }
+  /* timeline line + dots behind the rows */
+  .pubs-rail__list::before {
+    content: "";
+    position: absolute;
+    left: 0.15em;
+    top: 0.9em;
+    bottom: 0.9em;
+    width: 1px;
+    background: rgba(128, 128, 128, 0.3);
+  }
+  .pubs-rail__item a {
+    position: relative;
+    padding-left: 1.2em;
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(0.15em - 3px);
+      top: 0.85em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a8409e;
+    }
+  }
+  .pubs-rail__item.is-new a::before {
+    box-shadow: 0 0 0 3px rgba(214, 51, 108, 0.25), 0 0 10px rgba(214, 51, 108, 0.6);
+  }
+}
+
+/* stays in view while scrolling, but only when the window is tall enough to show all of it */
+@media (min-width: 1500px) and (min-height: 860px) {
+  .pubs-rail__inner {
+    position: sticky;
+    top: 1.5em;
+  }
+}
+
+/* ---------- smaller screens: compact card in the page flow ---------- */
+@media (max-width: 1499px) {
+  .pubs-rail {
+    margin: 0 0 1.6em;
+    padding: 0.9em 1em 0.7em;
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .pubs-rail__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 2px 8px;
+    align-items: start;
+  }
+}
+
+/* ---------- dark mode ---------- */
+html[data-theme="dark"] {
+  .pubs-rail__item a:hover,
+  .pubs-rail__item a:focus-visible { background: rgba(251, 146, 60, 0.08); }
+  .pubs-rail__venue--iclr { --c: #c4a0ff; }
+  .pubs-rail__venue--icml { --c: #5ccfff; }
+  .pubs-rail__venue--emnlp { --c: #4ade80; }
+  .pubs-rail__venue--acl { --c: #fb7185; }
+  .pubs-rail__tag,
+  .pubs-rail__award { color: #fdba74; }
+  .pubs-rail__new {
+    background: linear-gradient(135deg, #fb923c, #f97316);
+    box-shadow: 0 0 10px rgba(251, 146, 60, 0.5);
+  }
+
+  @media (min-width: 1500px) {
+    .pubs-rail__inner::before {
+      background: linear-gradient(to bottom, transparent, #fb923c 5%, #fb923c 95%, transparent);
+      opacity: 0.8;
+    }
+    .pubs-rail__item a::before { background: #fb923c; }
+    .pubs-rail__item.is-new a::before {
+      box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.25), 0 0 10px rgba(251, 146, 60, 0.6);
+    }
+  }
+  @media (max-width: 1499px) {
+    .pubs-rail { background: rgba(20, 22, 26, 0.35); }
+  }
+}
+
+html[data-theme="dark"] .pubs-rail__logo--apple { color: #f1f3f5; }

@@ -1,0 +1,31 @@
+{% comment %}
+  Right-side panel on the homepage: first / co-first author papers (data: _data/first_author_pubs.yml).
+  Each row shows the venue; hovering (or focusing) reveals the paper's name, and a click opens it.
+  Wide screens: panel to the right of the content. Smaller screens: a compact card in the flow.
+{% endcomment %}
+{% include base_path %}
+{% assign pubs = site.data.first_author_pubs %}
+<aside class="pubs-rail" aria-labelledby="pubs-rail-title">
+  <div class="pubs-rail__inner">
+    <h2 id="pubs-rail-title" class="pubs-rail__title">First or co-first author papers</h2>
+    <ol class="pubs-rail__list">
+      {% for p in pubs %}
+      <li class="pubs-rail__item{% if p.new %} is-new{% endif %}">
+        <a href="{{ p.url }}" target="_blank" rel="noopener" title="{{ p.title | escape }}" aria-label="{{ p.label | default: p.venue }}{% unless p.label %} {{ p.year }}{% endunless %}: {{ p.title | escape }}">
+          <span class="pubs-rail__meta">
+            <span class="pubs-rail__venue pubs-rail__venue--{{ p.venue | downcase }}">{{ p.label | default: p.venue }}{% unless p.label %} {{ p.year }}{% endunless %}</span>
+            {% if p.logo == "apple" %}<i class="fab fa-apple pubs-rail__logo pubs-rail__logo--apple" aria-hidden="true"></i>{% elsif p.logo == "microsoft" %}<img class="pubs-rail__logo" src="{{ base_path }}/images/MSR.png" alt="" width="13" height="13">{% endif %}
+            {% if p.award %}<span class="pubs-rail__award" aria-hidden="true">{{ p.award }}</span>{% endif %}
+            {% if p.new %}<span class="pubs-rail__new">new</span>{% endif %}
+          </span>
+          <span class="pubs-rail__reveal">
+            <span class="pubs-rail__name">{{ p.short }} ↗</span>
+            {% if p.tag %}<span class="pubs-rail__tag">{{ p.tag }}</span>{% endif %}
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    <a class="pubs-rail__more" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">All papers on Google Scholar →</a>
+  </div>
+</aside>

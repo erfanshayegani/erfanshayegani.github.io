@@ -1,0 +1,52 @@
+# First / co-first author papers, newest first. Shown in the right-side panel on the homepage
+# (_includes/pubs-rail.html). Each row shows only the venue chip; the name + highlight appear on hover.
+#   venue: conference family (sets the chip color: ICLR / ICML / EMNLP / ACL)
+#   logo:  optional company logo for internship papers (apple / microsoft)
+#   award: optional highlight always shown on the row; `tag` adds detail on hover
+- short: "Visual Grounding Safety"
+  title: "Visual Grounding Safety in Vision-Language Models"
+  venue: ICLR
+  year: 2027
+  logo: apple
+  url: "https://openreview.net/forum?id=zQZVpPwjbo"
+- short: "Hierarchical Thinking in Large Reasoning Models"
+  title: "Modeling Hierarchical Thinking in Large Reasoning Models"
+  venue: ICML
+  year: 2026
+  award: "🏆 Oral · top 0.7%"
+  url: "https://openreview.net/forum?id=N44P3zrrgO"
+- short: "Computer-Use Agents (CUAs) Blind Goal-Directedness"
+  title: "Just Do It!? Computer-Use Agents Exhibit Blind Goal-Directedness"
+  venue: ICLR
+  year: 2026
+  logo: microsoft
+  url: "https://openreview.net/forum?id=9W4bPRsEIT"
+- short: "Multimodal Alignment Blind Spots"
+  title: "Misaligned Roles, Misplaced Images: Structural Input Perturbations Expose Multimodal Alignment Blind Spots"
+  venue: ICLR
+  year: 2026
+  url: "https://openreview.net/forum?id=HRkrWi3FWP"
+- short: "Layer-wise Alignment · Clipped PPO"
+  title: "Layer-wise Alignment: Examining Safety Alignment Across Image Encoder Layers in Vision Language Models"
+  venue: ICML
+  year: 2025
+  award: "🔥 Spotlight · top 2.6%"
+  url: "https://openreview.net/forum?id=F1ff8zcjPp"
+- short: "Machine Unlearning for Cross-Modal Alignment"
+  title: "Can Textual Unlearning Solve Cross-Modality Safety Alignment?"
+  venue: EMNLP
+  label: "EMNLP 2024 Findings"
+  year: 2024
+  url: "https://aclanthology.org/2024.findings-emnlp.574/"
+- short: "Survey: LLM Vulnerabilities to Adversarial Attacks"
+  title: "Survey of Vulnerabilities in Large Language Models Revealed by Adversarial Attacks"
+  venue: ACL
+  year: 2024
+  url: "https://llm-vulnerability.github.io/"
+- short: "Jailbreak in Pieces"
+  title: "Jailbreak in Pieces: Compositional Adversarial Attacks on Multi-Modal Language Models"
+  venue: ICLR
+  year: 2024
+  award: "🔥 Spotlight · top 5% · 🏆 Best Paper"
+  tag: "Best Paper @ SoCal NLP 2023"
+  url: "https://openreview.net/forum?id=plmBsXHxgR"
