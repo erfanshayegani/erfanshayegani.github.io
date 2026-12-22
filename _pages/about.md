@@ -33,7 +33,7 @@ Experience
 <div class="edu edu--exp">
   <div class="edu__item">
     <i class="fab fa-apple edu__logo" aria-hidden="true"></i>
-    <div><strong>AIML Research Intern · <a href="https://machinelearning.apple.com/">Apple</a></strong><span>Summer 2026 · with <a href="https://shrutijpalaskar.github.io/">Shruti Palaskar</a>, <a href="https://www.linkedin.com/in/lgatys/">Leon Gatys</a>, and <a href="https://kkrishna.in/">Kundan Krishna</a></span><details class="edu__more"><summary><em>Identified the <b>"Visual Grounding Safety Gap"</b> in multimodal models and closed it with <b>self-distillation</b> while limiting over-refusal → <a href="https://arxiv.org/abs/2610.05637">Paper</a></em></summary><p>In Summer 2026, I was an AIML Research Intern at Apple , working with <a href="https://shrutijpalaskar.github.io/">Shruti Palaskar</a>, <a href="https://www.linkedin.com/in/lgatys/">Leon Gatys</a>, and <a href="https://kkrishna.in/">Kundan Krishna</a>. We identified the "Visual Grounding Safety Gap" phenomenon in multimodal models. We developed a training approach incorporating "self-distillation" that substantially closes this gap while preserving visual grounding capabilities and limiting over-refusal. Read our paper: <a href="https://arxiv.org/abs/2610.05637">Visual Grounding Safety in Vision-Language Models</a>.</p></details></div>
+    <div><strong>AIML Research Intern · <a href="https://machinelearning.apple.com/">Apple</a></strong><span>Summer 2026 · with <a href="https://shrutijpalaskar.github.io/">Shruti Palaskar</a>, <a href="https://www.linkedin.com/in/lgatys/">Leon Gatys</a>, and <a href="https://kkrishna.in/">Kundan Krishna</a></span><details class="edu__more"><summary><em>Identified the <b>"Visual Grounding Safety Gap"</b> in multimodal models and closed it with <b>self-distillation</b> while limiting over-refusal → <a href="https://arxiv.org/abs/2610.05637">Paper</a> → <b>ICLR 2027</b></em></summary><p>In Summer 2026, I was an AIML Research Intern at Apple , working with <a href="https://shrutijpalaskar.github.io/">Shruti Palaskar</a>, <a href="https://www.linkedin.com/in/lgatys/">Leon Gatys</a>, and <a href="https://kkrishna.in/">Kundan Krishna</a>. We identified the "Visual Grounding Safety Gap" phenomenon in multimodal models. We developed a training approach incorporating "self-distillation" that substantially closes this gap while preserving visual grounding capabilities and limiting over-refusal. Read our paper: <a href="https://arxiv.org/abs/2610.05637">Visual Grounding Safety in Vision-Language Models</a>, which was published at ICLR 2027.</p></details></div>
   </div>
   <div class="edu__item">
     <img src="{{ base_path }}/images/MSR.png" alt="Microsoft logo" width="36" height="36">
@@ -76,6 +76,12 @@ News ⬇️ (Scroll down)
 <font size="3">
 <div style="overflow-y: auto; max-height: 400px; padding-right: 10px; font-size: 15.5px;">
 <ul>
+	<li>
+		<b>Dec 2026</b>: 🎉 My <b>Apple </b> internship paper "Visual Grounding Safety" got accepted at <b>ICLR 2027</b> 🌉!
+		<a href="https://openreview.net/forum?id=zQZVpPwjbo" target="_blank">[OpenReview]</a>
+		<a href="https://arxiv.org/abs/2610.05637" target="_blank">[arXiv]</a>
+		<a href="https://youtu.be/IYSE0NAaPig?t=60" target="_blank">[YouTube]</a>
+	</li>
 	<li>
 		<b>Nov 2026</b>: 🌴 3 papers were accepted for presentation at SoCal NLP 2026!
 		<a href="https://socalnlp.github.io/symp26/index.html#paper" target="_blank">[AcceptedWork]</a>
