@@ -1,6 +1,7 @@
 {% comment %}
   Right-side panel on the homepage: first / co-first author papers (data: _data/first_author_pubs.yml).
   Each row shows the venue; hovering (or focusing) reveals the paper's name, and a click opens it.
+  On touch screens the first tap reveals the name and the second tap opens the paper.
   Wide screens: panel to the right of the content. Smaller screens: a compact card in the flow.
 {% endcomment %}
 {% include base_path %}
@@ -29,3 +30,22 @@
     <a class="pubs-rail__more" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">All papers on Google Scholar →</a>
   </div>
 </aside>
+<script>
+  /* Phones/tablets have no hover: first tap shows the paper's name, second tap opens it. */
+  (function () {
+    if (!window.matchMedia || !window.matchMedia("(hover: none)").matches) return;
+    var items = document.querySelectorAll(".pubs-rail__item");
+    items.forEach(function (li) {
+      li.querySelector("a").addEventListener("click", function (e) {
+        if (li.classList.contains("is-open")) return; /* second tap: open the paper */
+        e.preventDefault();
+        items.forEach(function (o) { o.classList.remove("is-open"); });
+        li.classList.add("is-open");
+      });
+    });
+    /* tapping anywhere else closes it (touchstart: iPhones don't send clicks for taps on plain text) */
+    document.addEventListener("touchstart", function (e) {
+      if (!e.target.closest(".pubs-rail__item")) items.forEach(function (o) { o.classList.remove("is-open"); });
+    }, { passive: true });
+  })();
+</script>

@@ -40,7 +40,8 @@ html .page__content .pubs-rail__item a:focus-visible {
     transition: background 0.2s ease, transform 0.2s ease;
   }
   a:hover,
-  a:focus-visible {
+  a:focus-visible,
+  &.is-open a {
     background: rgba(108, 76, 207, 0.07);
     transform: translateX(2px);
   }
@@ -112,7 +113,8 @@ i.pubs-rail__logo {
   transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
 }
 .pubs-rail__item a:hover .pubs-rail__reveal,
-.pubs-rail__item a:focus-visible .pubs-rail__reveal {
+.pubs-rail__item a:focus-visible .pubs-rail__reveal,
+.pubs-rail__item.is-open .pubs-rail__reveal {
   max-height: 5em;
   margin-top: 3px;
   opacity: 1;
@@ -221,7 +223,8 @@ i.pubs-rail__logo {
 /* ---------- dark mode ---------- */
 html[data-theme="dark"] {
   .pubs-rail__item a:hover,
-  .pubs-rail__item a:focus-visible { background: rgba(251, 146, 60, 0.08); }
+  .pubs-rail__item a:focus-visible,
+  .pubs-rail__item.is-open a { background: rgba(251, 146, 60, 0.08); }
   .pubs-rail__venue--iclr { --c: #c4a0ff; }
   .pubs-rail__venue--icml { --c: #5ccfff; }
   .pubs-rail__venue--emnlp { --c: #4ade80; }
